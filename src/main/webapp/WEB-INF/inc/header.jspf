@@ -1,0 +1,32 @@
+<%-- Shared header (include via <%@ include file="/WEB-INF/inc/header.jspf" %>) --%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<header class="app-header">
+    <div class="container app-header__inner">
+        <a class="app-header__brand" href="${pageContext.request.contextPath}/index.jsp">
+            <span class="app-header__brand-mark">🥗</span>
+            <span>YumYumCoach</span>
+        </a>
+        <nav class="app-nav">
+            <c:choose>
+                <c:when test="${not empty sessionScope.loginId}">
+                    <a href="${pageContext.request.contextPath}/diet?action=main">식단 관리</a>
+                    <a href="${pageContext.request.contextPath}/diet?action=analyze">영양 분석</a>
+                    <a href="${pageContext.request.contextPath}/member?action=profile">내 정보</a>
+                    <c:if test="${sessionScope.loginId == 'admin'}">
+                        <a href="${pageContext.request.contextPath}/member?action=memberList">회원 목록</a>
+                    </c:if>
+                    <span class="app-nav__divider"></span>
+                    <span class="app-nav__user">
+                        <strong>${sessionScope.memberName}</strong>님
+                    </span>
+                    <a class="btn btn--sm btn--ghost" href="${pageContext.request.contextPath}/member?action=logout">로그아웃</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${pageContext.request.contextPath}/member?action=loginForm">로그인</a>
+                    <a class="btn btn--sm btn--primary" href="${pageContext.request.contextPath}/member?action=signupForm">회원가입</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>

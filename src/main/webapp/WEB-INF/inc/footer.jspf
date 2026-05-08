@@ -1,0 +1,7 @@
+<%-- Shared footer --%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="app-footer">
+    <div class="container">
+        © YumYumCoach · 똑똑하게 먹는 매일을 위한 식단 코치
+    </div>
+</footer>

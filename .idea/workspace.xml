@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7455081f-dabe-4887-bd2d-6b0427fd89a4" name="변경" comment="">
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/controller/DietServlet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/controller/DietServlet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/controller/DietServlet.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dao/DietDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dao/DietDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dao/DietDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dao/DietDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dao/FoodDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dao/FoodDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dao/FoodDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dao/FoodDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dto/DietDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dto/DietDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dto/DietItemDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dto/DietItemDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/dto/FoodDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/dto/FoodDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/service/DietService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/service/DietService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/service/DietServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/service/DietServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/service/FoodService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/service/FoodService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/food/service/FoodServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ssafy/yumyumcoach/domain/diet/service/FoodServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/m2e-wtp/web-resources/META-INF/maven/com.ssafy/yumyumcoach/pom.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/m2e-wtp/web-resources/META-INF/maven/com.ssafy/yumyumcoach/pom.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3DQUrGR56ZhOTBLbm2cKtdd3qWC" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master 병합 중",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/SSAFY/Desktop/food_backend_gwangju_02_yangho_taeyang",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="디폴트 작업">
+      <changelist id="7455081f-dabe-4887-bd2d-6b0427fd89a4" name="변경" comment="" />
+      <created>1778213983539</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1778213983539</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
