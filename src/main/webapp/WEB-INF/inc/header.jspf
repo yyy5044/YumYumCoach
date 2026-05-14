@@ -3,15 +3,15 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <header class="app-header">
     <div class="container app-header__inner">
-        <a class="app-header__brand" href="${pageContext.request.contextPath}/index.jsp">
+        <a class="app-header__brand" href="${pageContext.request.contextPath}/diet/home">
             <span class="app-header__brand-mark">🥗</span>
             <span>YumYumCoach</span>
         </a>
         <nav class="app-nav">
             <c:choose>
                 <c:when test="${not empty sessionScope.loginId}">
-                    <a href="${pageContext.request.contextPath}/diet?action=main">식단 관리</a>
-                    <a href="${pageContext.request.contextPath}/diet?action=analyze">영양 분석</a>
+                    <a href="${pageContext.request.contextPath}/diet/main">식단 관리</a>
+                    <a href="${pageContext.request.contextPath}/diet/analyze">영양 분석</a>
                     <a href="${pageContext.request.contextPath}/member?action=profile">내 정보</a>
                     <c:if test="${sessionScope.loginId == 'admin'}">
                         <a href="${pageContext.request.contextPath}/member?action=memberList">회원 목록</a>

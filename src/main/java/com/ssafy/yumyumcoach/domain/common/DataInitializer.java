@@ -3,10 +3,10 @@ package com.ssafy.yumyumcoach.domain.common;
 import com.ssafy.yumyumcoach.domain.common.util.DBUtil;
 import com.ssafy.yumyumcoach.domain.user.dto.MemberDto;
 import com.ssafy.yumyumcoach.domain.user.service.MemberService;
-import com.ssafy.yumyumcoach.domain.user.service.MemberServiceImpl;
-import jakarta.servlet.ServletContextEvent;
-import jakarta.servlet.ServletContextListener;
-import jakarta.servlet.annotation.WebListener;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
 import java.sql.Statement;
@@ -16,8 +16,18 @@ import java.sql.Statement;
  * DB URL에 createDatabaseIfNotExist=true 옵션으로 DB 자동 생성.
  * 비밀번호는 PBKDF2 해시가 필요하므로 MemberService.signup()을 통해 삽입.
  */
-@WebListener
-public class DataInitializer implements ServletContextListener {
+@Component
+@RequiredArgsConstructor
+public class DataInitializer implements ApplicationRunner {
+
+    private final MemberService memberService;
+    private final DBUtil dbUtil;
+    
+    @Override
+    public void run(ApplicationArguments args) throws Exception {
+        initSchema();
+        seedData();
+    }
 
     private static final String CREATE_MEMBER_TABLE =
         "CREATE TABLE IF NOT EXISTS member (" +
@@ -76,14 +86,9 @@ public class DataInitializer implements ServletContextListener {
         "        ON DELETE RESTRICT ON UPDATE CASCADE" +
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
 
-    @Override
-    public void contextInitialized(ServletContextEvent sce) {
-        initSchema();
-        seedData();
-    }
 
     private void initSchema() {
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.executeUpdate(CREATE_MEMBER_TABLE);
             System.out.println("[DataInitializer] member 테이블 준비 완료");
@@ -100,8 +105,6 @@ public class DataInitializer implements ServletContextListener {
     }
 
     private void seedData() {
-        MemberService memberService = MemberServiceImpl.getInstance();
-
         seed(memberService, "admin", "1234", "관리자", null,  null,  null);
         seed(memberService, "hong",  "1234", "홍길동", 175.0, 70.0,  null);
         seed(memberService, "kim",   "1234", "김영희", 163.0, 55.0,  "당뇨");

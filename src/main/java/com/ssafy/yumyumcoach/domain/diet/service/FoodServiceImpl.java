@@ -2,16 +2,18 @@ package com.ssafy.yumyumcoach.domain.diet.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.ssafy.yumyumcoach.domain.diet.dao.FoodDao;
-import com.ssafy.yumyumcoach.domain.diet.dao.FoodDaoImpl;
 import com.ssafy.yumyumcoach.domain.diet.dto.FoodDto;
 
+@Service
 public class FoodServiceImpl implements FoodService {
-    private static final FoodService instance = new FoodServiceImpl();
-    private final FoodDao foodDao = FoodDaoImpl.getInstance();
-
-    private FoodServiceImpl() {}
-    public static FoodService getInstance() { return instance; }
+    private final FoodDao foodDao;
+    
+    public FoodServiceImpl (FoodDao foodDao) {
+    	this.foodDao = foodDao;
+    }
 
     @Override
     public List<FoodDto> getFoodList(String name) {

@@ -7,19 +7,19 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import com.ssafy.yumyumcoach.domain.common.util.DBUtil;
 import com.ssafy.yumyumcoach.domain.diet.dto.FoodDto;
 
+import lombok.RequiredArgsConstructor;
+
+@Repository
+@RequiredArgsConstructor
 public class FoodDaoImpl implements FoodDao {
-    private static final FoodDao instance = new FoodDaoImpl();
 
-    private FoodDaoImpl() {}
-
-    public static FoodDao getInstance() {
-        return instance;
-    }
-
-    
+	private final DBUtil dbUtil;
+	
     @Override
     public List<FoodDto> selectAll() {
         return null;
@@ -33,9 +33,7 @@ public class FoodDaoImpl implements FoodDao {
     	FoodDto food = new FoodDto();
     	
     	try {
-        	// 1. 연결 얻기
-        	conn = DBUtil.getConnection();
-        	
+    		conn = dbUtil.getConnection();
         	// 2. Statement 생성
         	String sql = 	"SELECT food_code, food_name, category, energy_kcal, protein_g, fat_g, carbohydrate_g, sugar_g, sodium_mg " +
         					"FROM food_nutrition " +
@@ -67,7 +65,7 @@ public class FoodDaoImpl implements FoodDao {
     		e.printStackTrace();
     	}
     	finally {
-    		DBUtil.close(rs, pstmt, conn);
+    		dbUtil.close(rs, pstmt, conn);
     	}
     	
         return null;
@@ -82,9 +80,7 @@ public class FoodDaoImpl implements FoodDao {
     	Connection conn = null;
     	
     	try {
-        	// 1. 연결 얻기
-        	conn = DBUtil.getConnection();
-        	
+        	conn = dbUtil.getConnection();
         	// 2. Statement 생성
         	String sql = 	"SELECT food_code, food_name, category, energy_kcal, protein_g, fat_g, carbohydrate_g, sugar_g, sodium_mg " +
         					"FROM food_nutrition " +
@@ -117,7 +113,7 @@ public class FoodDaoImpl implements FoodDao {
     		e.printStackTrace();
     	}
     	finally {
-    		DBUtil.close(rs, pstmt, conn);
+    		dbUtil.close(rs, pstmt, conn);
     	}
     	
         return list;

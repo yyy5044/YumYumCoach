@@ -1,7 +1,82 @@
 # 냠냠코치 백엔드
 
 자바 전공 Web(Backend) PJT 5팀 결과물입니다.  
-`Servlet + JSP + MVC` 구조로 구현했으며, PDF 명세서 `자바전공_냠냠코치_15_05_백앤드.pdf` 기준으로 현재 구현 범위를 정리했습니다.
+초기 구현은 `Servlet + JSP + MVC` 구조로 개발하였으며, 이후 `Spring Boot 3.5.0` 기반으로 마이그레이션하였습니다.  
+PDF 명세서 `자바전공_냠냠코치_15_05_백앤드.pdf` 기준으로 현재 구현 범위를 정리했습니다.
+
+## Spring Boot 마이그레이션 요약
+
+기존 Servlet/JSP 프로젝트를 Spring Boot 3.5.0 (Jakarta EE) 기반으로 전환한 작업 내역입니다.
+
+### 1. 의존성 변경 (pom.xml)
+
+| 항목 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 프레임워크 | 없음 (Pure Servlet) | `spring-boot-starter-parent 3.5.0` |
+| JSP 엔진 | Tomcat 내장 | `tomcat-embed-jasper` (provided) |
+| JSTL | `jakarta.servlet.jsp.jstl` | `jakarta.tags` (glassfish 구현체 포함) |
+| DB 연결 | `db.properties` + `DBUtil` | `application.properties` (DataSource 설정) |
+
+### 2. 설정 파일
+
+- `db.properties` → `src/main/resources/application.properties` 로 통합
+- JSP 뷰 리졸버 설정 추가: `spring.mvc.view.prefix=/WEB-INF/views/`, `spring.mvc.view.suffix=.jsp`
+- JSP 파일 전체를 `src/main/webapp/WEB-INF/views/` 하위로 이동 (직접 URL 접근 차단)
+
+### 3. 계층별 변경 사항
+
+**DAO 계층**
+- 싱글톤 패턴 제거 (`getInstance()`, `private` 생성자, `static` 인스턴스)
+- `@Repository` 어노테이션 추가 → Spring이 빈으로 관리
+- 내부 JDBC 구현은 `DBUtil` 기반 유지 (JdbcTemplate 전환 보류)
+
+**Service 계층**
+- 싱글톤 패턴 제거
+- `@Service` 어노테이션 추가
+- DAO를 `private final` 필드로 선언하고 생성자 주입으로 의존성 수신
+
+**Controller 계층**
+- `HttpServlet` 상속 제거, `@Controller` + `@RequestMapping` 으로 전환
+- `doGet` / `doPost` / `process()` 제거 → 각 기능별 메서드로 분리
+- `HttpServletRequest` / `HttpServletResponse` 대신 `@RequestParam`, `Model`, `HttpSession` 직접 주입
+- `request.setAttribute()` → `model.addAttribute()`
+- `request.getRequestDispatcher().forward()` → 뷰 이름 문자열 반환 (`"diet/dietMain"`)
+- `response.sendRedirect()` → `"redirect:/diet/list"` 형식 반환
+
+**DataInitializer**
+- `ServletContextListener` → `ApplicationRunner` 구현체로 전환
+- `@Component` 추가, `contextInitialized()` → `run()` 메서드로 변경
+
+### 4. JSP URL 경로 수정
+
+JSP 파일이 `/WEB-INF/views/` 하위로 이동하면서 상대경로가 깨지는 문제 발생.  
+모든 `href`, `action` 속성을 절대경로로 통일:
+
+```
+// 변경 전 (상대경로 — 현재 URL 기준으로 해석되어 /diet/diet/xxx 등 오작동)
+href="diet/searchFood"
+action="diet/saveDiet"
+
+// 변경 후 (절대경로)
+href="${pageContext.request.contextPath}/diet/searchFood"
+action="${pageContext.request.contextPath}/diet/saveDiet"
+```
+
+대상 파일: `index.jsp`, `header.jspf`, `dietMain.jsp`, `dietList.jsp`, `dietDetail.jsp`, `dietEdit.jsp`, `searchFood.jsp`, `analyze.jsp`, `memberProfile.jsp`
+
+### 5. 로그인 인터셉터 추가
+
+기존 서블릿의 각 메서드별 세션 체크 로직을 Spring `HandlerInterceptor`로 통합.
+
+- `domain/interceptor/LoginInterceptor.java`: 세션에 `loginId`가 없으면 로그인 페이지로 redirect
+- `common/config/WebConfig.java`: `/diet/**` 경로에 인터셉터 적용, `/diet/home` 제외
+
+### 6. 역할 분담
+
+| 담당 | 작업 영역 |
+| --- | --- |
+| 팀원 | Member/User 도메인 (MemberController, MemberService, MemberDao) |
+| 본인 | Diet 도메인 (DietController, DietService, DietDao, FoodService, FoodDao), 공통 인프라 (pom.xml, application.properties, 인터셉터) |
 
 ## 프로젝트 개요
 

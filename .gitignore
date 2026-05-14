@@ -139,5 +139,5 @@ buildNumber.properties
 # claude
 .claude/
 
-# db.properties
-src/main/resources/db.properties
+# IntelliJ
+.idea

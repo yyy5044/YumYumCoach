@@ -1,19 +1,18 @@
 package com.ssafy.yumyumcoach.domain.user.dto;
 
 /**
- * 회원 정보 DTO
- * - 식단 도메인의 userId(String)와 호환되도록 loginId를 식별자로 사용
- * - status: ACTIVE / INACTIVE
+ * 회원 정보 DTO.
+ * loginId를 사용자 식별자로 사용한다.
  */
 public class MemberDto {
-    private String loginId;        // 로그인 아이디 (식별자)
-    private String passwordHash;   // 해시된 비밀번호
-    private String passwordSalt;   // 해시 salt
-    private String name;           // 이름
-    private Double height;         // 키(cm)
-    private Double weight;         // 몸무게(kg)
-    private String disease;        // 질병/알레르기
-    private String status;         // ACTIVE / INACTIVE
+    private String loginId;
+    private String passwordHash;
+    private String passwordSalt;
+    private String name;
+    private Double height;
+    private Double weight;
+    private String disease;
+    private String status;
 
     public MemberDto() {}
 

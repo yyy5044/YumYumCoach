@@ -3,24 +3,19 @@ package com.ssafy.yumyumcoach.domain.diet.service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
+import org.springframework.stereotype.Service;
 import com.ssafy.yumyumcoach.domain.diet.dao.DietDao;
-import com.ssafy.yumyumcoach.domain.diet.dao.DietDaoImpl;
 import com.ssafy.yumyumcoach.domain.diet.dto.DietDto;
 import com.ssafy.yumyumcoach.domain.diet.dto.DietItemDto;
 
-
+@Service
 public class DietServiceImpl implements DietService {
-    // 1. 싱글톤 패턴 적용
-    private static DietService instance = new DietServiceImpl();
-    private DietDao dietDao = DietDaoImpl.getInstance(); // Dao 연결
-
-    private DietServiceImpl() {}
-
-    public static DietService getInstance() {
-        return instance;
+    private DietDao dietDao; // Dao 연결
+    
+    public DietServiceImpl (DietDao dietDao) {
+    	this.dietDao = dietDao;
     }
-
+    
     @Override
     public void addDiet(String userId, List<DietItemDto> items) {
         // 비즈니스 로직: 세션의 아이템들을 DietDto로 포장

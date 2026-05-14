@@ -3,21 +3,29 @@ package com.ssafy.yumyumcoach.domain.user.repository;
 import com.ssafy.yumyumcoach.domain.common.util.DBUtil;
 import com.ssafy.yumyumcoach.domain.user.dto.MemberDto;
 
-import java.sql.*;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.stereotype.Repository;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
+@RequiredArgsConstructor
 public class MemberDaoImpl implements MemberDao {
-
-    private static final MemberDao instance = new MemberDaoImpl();
-    private MemberDaoImpl() {}
-    public static MemberDao getInstance() { return instance; }
+	
+	private final DBUtil dbUtil;
 
     @Override
     public void insert(MemberDto member) {
         String sql = "INSERT INTO member (login_id, password_hash, password_salt, name, height, weight, disease, status) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, member.getLoginId());
             pstmt.setString(2, member.getPasswordHash());
@@ -35,13 +43,18 @@ public class MemberDaoImpl implements MemberDao {
 
     @Override
     public MemberDto selectByLoginId(String loginId) {
-        if (loginId == null) return null;
+        if (loginId == null) {
+            return null;
+        }
+
         String sql = "SELECT * FROM member WHERE login_id = ?";
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, loginId);
             try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) return mapRow(rs);
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
             }
         } catch (SQLException e) {
             throw new RuntimeException("회원 조회 실패: " + e.getMessage(), e);
@@ -53,10 +66,12 @@ public class MemberDaoImpl implements MemberDao {
     public List<MemberDto> selectAll() {
         String sql = "SELECT * FROM member";
         List<MemberDto> list = new ArrayList<>();
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
-            while (rs.next()) list.add(mapRow(rs));
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
         } catch (SQLException e) {
             throw new RuntimeException("회원 전체 조회 실패: " + e.getMessage(), e);
         }
@@ -66,7 +81,7 @@ public class MemberDaoImpl implements MemberDao {
     @Override
     public void update(MemberDto member) {
         String sql = "UPDATE member SET name=?, height=?, weight=?, disease=? WHERE login_id=?";
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, member.getName());
             setNullableDouble(pstmt, 2, member.getHeight());
@@ -82,7 +97,7 @@ public class MemberDaoImpl implements MemberDao {
     @Override
     public void deactivate(String loginId) {
         String sql = "UPDATE member SET status='INACTIVE' WHERE login_id=?";
-        try (Connection conn = DBUtil.getConnection();
+        try (Connection conn = dbUtil.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, loginId);
             pstmt.executeUpdate();
@@ -92,22 +107,28 @@ public class MemberDaoImpl implements MemberDao {
     }
 
     private MemberDto mapRow(ResultSet rs) throws SQLException {
-        MemberDto m = new MemberDto();
-        m.setLoginId(rs.getString("login_id"));
-        m.setPasswordHash(rs.getString("password_hash"));
-        m.setPasswordSalt(rs.getString("password_salt"));
-        m.setName(rs.getString("name"));
+        MemberDto member = new MemberDto();
+        member.setLoginId(rs.getString("login_id"));
+        member.setPasswordHash(rs.getString("password_hash"));
+        member.setPasswordSalt(rs.getString("password_salt"));
+        member.setName(rs.getString("name"));
+
         double height = rs.getDouble("height");
-        m.setHeight(rs.wasNull() ? null : height);
+        member.setHeight(rs.wasNull() ? null : height);
+
         double weight = rs.getDouble("weight");
-        m.setWeight(rs.wasNull() ? null : weight);
-        m.setDisease(rs.getString("disease"));
-        m.setStatus(rs.getString("status"));
-        return m;
+        member.setWeight(rs.wasNull() ? null : weight);
+
+        member.setDisease(rs.getString("disease"));
+        member.setStatus(rs.getString("status"));
+        return member;
     }
 
     private void setNullableDouble(PreparedStatement pstmt, int index, Double value) throws SQLException {
-        if (value != null) pstmt.setDouble(index, value);
-        else pstmt.setNull(index, Types.DOUBLE);
+        if (value != null) {
+            pstmt.setDouble(index, value);
+        } else {
+            pstmt.setNull(index, Types.DOUBLE);
+        }
     }
 }
